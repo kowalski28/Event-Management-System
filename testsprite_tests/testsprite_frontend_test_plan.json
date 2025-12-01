@@ -1,0 +1,391 @@
+[
+  {
+    "id": "TC001",
+    "title": "Public user views upcoming events list",
+    "description": "Verify that a public user can visit the home page and see a list of upcoming events with accurate details displayed.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Home Page of the Event Management System"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a list of upcoming events is displayed in a card layout"
+      },
+      {
+        "type": "assertion",
+        "description": "Check each event card displays correct event data as from the backend"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Event details page displays correct event information",
+    "description": "Verify that when a user selects an event, the Event Details page shows complete information accurately.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "From the home page, click on an event to navigate to its Event Details page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify event details including title, description, category, date, and location are correctly displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "User registers successfully for an event",
+    "description": "Verify a user can fill the registration form with valid inputs and successfully register for an event.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration form on an Event Details page"
+      },
+      {
+        "type": "action",
+        "description": "Input valid name, email, and phone number in the form fields"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is redirected to the Registration Success page with confirmation message"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the registration is stored correctly in the backend database"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Prevent duplicate registration for the same event and email",
+    "description": "Verify the system blocks duplicate registrations when the same email tries to register for the same event again.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Register for an event using a valid email"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to register for the same event using the same email again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an error message is shown to indicate duplicate registration is not allowed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the backend does not create a new duplicate registration record"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Admin login success with valid credentials",
+    "description": "Verify an administrator can successfully log in using correct credentials and receive a JWT token.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Admin Login page"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid admin username and password"
+      },
+      {
+        "type": "action",
+        "description": "Submit login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify admin is authenticated and JWT token is issued and stored in HTTP-only secure cookie"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Admin login fails with invalid credentials",
+    "description": "Verify login attempt is rejected and proper error message displayed when admin enters incorrect credentials.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Admin Login page"
+      },
+      {
+        "type": "action",
+        "description": "Enter invalid username or password"
+      },
+      {
+        "type": "action",
+        "description": "Submit login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login is rejected with an authentication error message"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no JWT token is issued"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Ensure admin APIs reject unauthorized access",
+    "description": "Verify all admin backend API endpoints reject requests that do not include a valid JWT token.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Make API requests to admin CRUD endpoints without a JWT token or with an invalid token"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify API responds with 401 Unauthorized status for all requests"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Admin creates a new event successfully",
+    "description": "Verify that an authenticated admin can add a new event via the dashboard and it is reflected in the event list.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as admin and navigate to the event management dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Fill the new event form with valid event data and submit"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the event is successfully created and visible in the admin event list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new event appears on the public events listing"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Admin updates existing event details",
+    "description": "Verify an authenticated admin can edit an existing event’s details and the changes persist in the system.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as admin and select an existing event from the dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Modify event details in the edit form and save changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updates are saved and displayed correctly in the admin dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated event details are reflected on the public event listing and detail pages"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Admin deletes an event successfully",
+    "description": "Verify that an authenticated admin can delete an event and it is removed from both admin dashboard and public listings.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as admin and select an event to delete"
+      },
+      {
+        "type": "action",
+        "description": "Confirm event deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the event is removed from the admin dashboard’s event list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the deleted event no longer appears in the public events listing"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Validate registration form with missing required fields",
+    "description": "Verify that submitting the registration form without required inputs shows validation errors and prevents submission.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration form for an event"
+      },
+      {
+        "type": "action",
+        "description": "Leave required fields (name, email, phone) empty and submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation errors are shown for each missing required field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the form submission is blocked until valid inputs are provided"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Validate email format on registration form",
+    "description": "Verify registration form enforces valid email format and shows error messages for invalid emails.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration form"
+      },
+      {
+        "type": "action",
+        "description": "Input invalid email formats and attempt to submit"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify input validation prevents submission and displays email format errors"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Verify passwords are securely hashed using bcrypt",
+    "description": "Verify that admin passwords are stored hashed using bcrypt and not in plain text in the database.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Create or update an admin password via API or DB directly for testing"
+      },
+      {
+        "type": "assertion",
+        "description": "Query the database and verify stored password strings are hashed and do not match plain text"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "JWT tokens are stored in HTTP-only secure cookies",
+    "description": "Verify that after admin login, the JWT authentication token is stored in an HTTP-only secure cookie preventing XSS access.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as admin successfully"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the JWT token is present in HTTP-only, Secure cookie attributes in the browser"
+      },
+      {
+        "type": "assertion",
+        "description": "Attempt to access token via client-side scripts and verify it is inaccessible"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "API input validation to prevent SQL injection attacks",
+    "description": "Verify backend APIs reject malicious inputs that attempt SQL injection exploits and maintain database security.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send API requests with SQL injection payloads in event creation/updation and registration inputs"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify API rejects such inputs with appropriate validation error responses"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no unauthorized data access or database errors occur"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Event filtering by category and date on events list",
+    "description": "Verify users can filter event listings by category and date, and only matching events are displayed.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to events listing page"
+      },
+      {
+        "type": "action",
+        "description": "Apply filters for event category and/or date range"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the events list updates to display only those matching the applied filters"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Responsive layout on different screen sizes",
+    "description": "Verify the frontend UI layout is responsive and usable on various device sizes (desktop, tablet, mobile).",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open the application on desktop screen"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the content and layout adjust correctly and UI is visually consistent with Tailwind CSS style"
+      },
+      {
+        "type": "action",
+        "description": "Resize or open on tablet and mobile screen sizes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify UI adjusts layout and remains user-friendly without content breaking or overlap"
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:5173",
+  "executionArgs": {
+    "projectName": "event-management",
+    "projectPath": "C:\\Users\\King\\OneDrive\\Desktop\\event-management\\event-management",
+    "testIds": [],
+    "additionalInstruction": "",
+    "envs": {
+      "API_KEY": "sk-user-bgCWLp0ge2C8Xb919yUITgQ3Gbw4KiTMivOIuHCAZ3oqIsINH-J5be67XfKfEdgndPTnCQfc_gWi8ePXizPKVwykbrUfWxvlEnaLxCjI1nD0HHi3es8rArKgNJL9850xEOo"
+    }
+  },
+  "proxy": "http://6b16c1e6-ac01-4afc-82b0-e6794cb77883:hJtFFg21jpfxr4M5pjsY04PR3lwvlzFj@tun.testsprite.com:8080"
+}

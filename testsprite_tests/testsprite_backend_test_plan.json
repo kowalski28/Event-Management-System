@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TC001",
+    "title": "get_upcoming_events_list",
+    "description": "Verify that the GET /api/events endpoint returns a correctly ordered list of upcoming events by date, including all required event fields."
+  },
+  {
+    "id": "TC002",
+    "title": "get_event_detail_by_id",
+    "description": "Verify that the GET /api/events/{id} endpoint returns the correct event details for a valid event ID and returns 404 for a non-existent event ID."
+  },
+  {
+    "id": "TC003",
+    "title": "register_user_for_event_with_validation",
+    "description": "Verify that the POST /api/events/{id}/register endpoint registers a user with valid data, prevents duplicate registrations, enforces max seat capacity, and returns appropriate error codes for validation errors or full events."
+  },
+  {
+    "id": "TC004",
+    "title": "admin_login_with_jwt_authentication",
+    "description": "Verify that the POST /api/admin/login endpoint authenticates admin users with valid credentials, issues a JWT token in the response and HTTP-only cookie, and rejects invalid credentials or missing fields."
+  },
+  {
+    "id": "TC005",
+    "title": "admin_create_event_with_authentication",
+    "description": "Verify that the POST /api/admin/events endpoint allows authenticated admins to create events with valid data and returns validation errors or unauthorized errors appropriately."
+  },
+  {
+    "id": "TC006",
+    "title": "admin_update_event_with_authentication",
+    "description": "Verify that the PUT /api/admin/events/{id} endpoint allows authenticated admins to update event details with valid data, returns errors for invalid IDs or data, and rejects unauthorized requests."
+  },
+  {
+    "id": "TC007",
+    "title": "admin_delete_event_with_authentication",
+    "description": "Verify that the DELETE /api/admin/events/{id} endpoint allows authenticated admins to delete events by ID, returns errors for invalid IDs, and rejects unauthorized requests."
+  },
+  {
+    "id": "TC008",
+    "title": "admin_view_registrations_for_event",
+    "description": "Verify that the GET /api/admin/events/{id}/registrations endpoint allows authenticated admins to retrieve a list of registrations for a specific event, returns errors for invalid event IDs, and rejects unauthorized requests."
+  }
+]

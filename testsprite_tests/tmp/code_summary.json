@@ -1,0 +1,44 @@
+{
+  "tech_stack": [
+    "JavaScript",
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "Node.js",
+    "Express",
+    "Prisma",
+    "SQLite",
+    "JWT",
+    "bcrypt"
+  ],
+  "features": [
+    {
+      "name": "FrontendAppShell",
+      "description": "Entry React component bootstrapped by Vite that currently renders the default counter demo.",
+      "files": [
+        "src/main.jsx",
+        "src/App.jsx",
+        "src/App.css",
+        "src/index.css"
+      ]
+    },
+    {
+      "name": "BackendAPI",
+      "description": "Express server exposing public event browsing endpoints and JWT-protected admin CRUD/registration APIs backed by Prisma + SQLite.",
+      "files": [
+        "backend/src/server.js",
+        "backend/prisma/schema.prisma"
+      ]
+    },
+    {
+      "name": "PrismaDataLayer",
+      "description": "Prisma schema and migrations defining User, Event, and Registration models with migrations targeting SQLite.",
+      "files": [
+        "backend/prisma/schema.prisma",
+        "backend/prisma/migrations"
+      ]
+    }
+  ]
+}
+
+
